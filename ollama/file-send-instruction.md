@@ -1,6 +1,3 @@
-> 状态：JUA 会话（2026-12-24）产出的**未验证草稿**。其中的 0x2A / 0x01 / 0x00 等说法在当前解析报告里没有依据，
-> 且与 `ollama/Modelfile` 里的硬性边界冲突，**未合入 Modelfile**。勿当事实使用。
-
 ### 文件发送指令（学生端）
 
 这个指令告诉 Ollama 模型如何处理"向其他学生端发送文件"
@@ -34,7 +31,7 @@ $body = @{
   stream = $false
   think  = $false
   options = @{ num_predict = 256; temperature = 0.2 }
-} | ConvertTo-Json
+}} | ConvertTo-Json
 
 Invoke-RestMethod -Uri http://127.0.0.1:11434/api/generate -Method Post -Body $body -ContentType 'application/json' | ConvertFrom-Json
 ```
