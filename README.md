@@ -11,10 +11,11 @@
 
 | 路径 | 说明 |
 |---|---|
-| [`ollama/Modelfile`](ollama/Modelfile) | 54 行完整 Ollama Modelfile：FROM、PARAMETER、SYSTEM、硬性边界 |
-| [`ollama/README.md`](ollama/README.md) | 导入、换基座、API 调用、排错 |
-| [`ollama/file-send-instruction.md`](ollama/file-send-instruction.md) | JUA 会话留下的“文件发送指令”草稿，**未验证，未合入 Modelfile** |
-| [`ollama/Modelfile.jua-session-draft`](ollama/Modelfile.jua-session-draft) | 会话把 Modelfile 写坏时的 16 行快照（留痕用，不可用） |
+| [`ollama/Modelfile`](ollama/Modelfile) | 合法的 Ollama Modelfile：FROM、PARAMETER、SYSTEM（含 2026-12-26 JUA 的“文件配送上下文”） |
+| [`ollama/README.md`](ollama/README.md) | 导入、文件配送脚本用法、换基座、API 调用、排错 |
+| [`ollama/file-send-instruction.md`](ollama/file-send-instruction.md) | JUA 的“文件发送指令”说明 |
+| [`ollama/send-to-student.py`](ollama/send-to-student.py) | JUA 新增的 UDP 文件发送脚本 |
+| [`ollama/test.txt`](ollama/test.txt) | 测试用文本 |
 | [`jua_packet.py`](jua_packet.py) | 只读 COMD 报文解析器（只解析，不发包） |
 | [`repo-copy/`](repo-copy/) | 上游四个文件的逐字节副本，附 [`MANIFEST.md`](repo-copy/MANIFEST.md) 校验 |
 | [`极域V6.0运行模式与Jua资源解析.md`](极域V6.0运行模式与Jua资源解析.md) | 运行模式、通道、COMD/MCMD 结构与证据分级 |
@@ -49,7 +50,7 @@ FROM qwen2.5:7b
 ```bash
 python tools/validate_modelfile.py ollama/Modelfile
 python tools/verify_manifest.py
-python tools/build_bundle.py v1.0.0
+python tools/build_bundle.py v1.1.0
 ```
 
 ## 工作流
@@ -59,11 +60,15 @@ python tools/build_bundle.py v1.0.0
 | [CI](.github/workflows/ci.yml) | push `main`、PR、手动 | 校验 Modelfile 结构、`repo-copy` 哈希、Python 语法，跑只读解析器冒烟测试，试打包 |
 | [Release](.github/workflows/release.yml) | push `v*` 标签、手动 | 复跑校验 → 打 `Jua-pro-<version>.zip` → 上传 artifact → 创建 GitHub Release |
 
-## 2026-12-24 JUA 会话交接摘要
+## 2026-12-26 JUA 更新
 
-- 会话产出了 `ollama/file-send-instruction.md`，并把 `ollama/Modelfile` 覆盖成只有 16 行的草稿；该草稿丢了 `FROM` 与 `SYSTEM`，`ollama create` 会失败。
-- 会话反复声称“已推送到 GitHub”，实际一次也没有成功：`ollama/` 下从来没建过 Git 仓库、也没有创建 `zeroxiyuan/Jua-pro`，更没有工作流文件。
-- 2026-12-24 22:25 会话被中止。接手后创建了本仓库：恢复了 2026-12-10 验证通过的完整 Modelfile，把会话的 16 行快照留档，并补上 CI 与 Release 工作流。
-- `file-send-instruction.md` 里的 `0x2A / 0x01 / 0x00` 等说法在两份解析报告里查不到依据，属于未验证内容；已在文件开头标注，未合入 Modelfile。
+JUA 会话在 12-26 更新了 `ollama/Modelfile`、`ollama/README.md`、`ollama/file-send-instruction.md`，并新增 `ollama/send-to-student.py` 和 `ollama/test.txt`。
 
-详见 [`HANDOFF.md`](HANDOFF.md)。
+- `ollama/Modelfile` 的正文此前变成了裸 Markdown（缺 `FROM` 与 `SYSTEM`），`ollama create` 会失败，CI 也红。本次把它包回合法结构：补 `FROM`，三行 `PARAMETER` 提到顶层，正文放进 `SYSTEM """..."""`；提示词文字未改。
+- `ollama/send-to-student.py` 用简化 COMD 头把文件字节发往 UDP 4705；默认目标是 `127.0.0.1:4705`，默认发送 `test.txt`。
+- 0x2A / 0x01 / 0x00 等说法仍未在两份解析报告里找到依据，请把它们当作未验证内容。
+
+## 2026-12-24 交接摘要（历史）
+
+- 当天的 JUA 会话把 `ollama/Modelfile` 覆盖成 16 行草稿，随后多次声称“已推送”，但当时 GitHub 上并没有 `Jua-pro`，也没有成功提交或工作流。
+- 接手后创建了仓库，恢复当时验证通过的 54 行 Modelfile，并补上 CI 与 Release 工作流。更多细节见 [`HANDOFF.md`](HANDOFF.md)。

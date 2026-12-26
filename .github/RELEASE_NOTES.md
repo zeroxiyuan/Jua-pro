@@ -1,19 +1,21 @@
-# Jua-pro v1.0.0
+# Jua-pro v1.1.0
 
-首个公开版本：把 JUA 会话的交付物整理成一个可维护的仓库。
+JUA 会话 2026-12-26 更新版。
 
-## 内容
+## 更新内容
 
-- `ollama/Modelfile`：恢复为 2026-12-10 验证通过的 54 行完整版本（FROM / PARAMETER / SYSTEM / 硬性边界）。
-- `ollama/file-send-instruction.md`：JUA 会话的未验证草稿，已加状态提示，未合入 Modelfile。
-- `jua_packet.py`：只读的 COMD 报文结构解析器。
-- `repo-copy/`：上游 YshAndrew/Jua @ ff8bb81 的原文副本与 MANIFEST。
-- `极域V6.0运行模式与Jua资源解析.md`、`脚本生效报告.md`：协议与生效链路分析。
-- `.github/workflows/`：CI 与 Release 工作流。
+- 把 JUA 写入的 `ollama/Modelfile` 整理为可导入的 Ollama Modelfile：补上 `FROM huihui_ai/qwen3.5-abliterated:9b-q4_K`，把 `PARAMETER temperature/top_p/num_ctx` 提到顶层，正文放入 `SYSTEM """..."""`；提示词正文未改，只把工具路径改为仓库相对路径 `ollama/send-to-student.py`。
+- 新增 `ollama/send-to-student.py`（简化 COMD 头的 UDP 文件发送脚本），默认 `test.txt` → `127.0.0.1:4705`。
+- 新增 `ollama/test.txt`；更新 `ollama/README.md` 与 `ollama/file-send-instruction.md`。
+- 更新根 README 与 HANDOFF；CI 的 Modelfile 校验器不再要求 JUA 已删掉的旧“硬性边界”段落，只校验 Modelfile 结构。
 
-## 修复
+## 校验
 
-- JUA 会话把 Modelfile 覆盖成 16 行，丢了 FROM 与 SYSTEM，`ollama create` 会失败；已恢复并将草稿留档为 `ollama/Modelfile.jua-session-draft`。
-- 会话声称已推送，实际上 GitHub 上没有 Jua-pro；本版本是第一次成功推送。
+- `python tools/validate_modelfile.py ollama/Modelfile`
+- `python tools/verify_manifest.py`
+- `python jua_packet.py -f repo-copy/main.py`
+- 本机 `ollama create` 导入通过（验证用临时模型已删除）。
 
-详见 README 与 HANDOFF.md。
+> 提醒：`0x2A / 0x01 / 0x00` 等说法在两份解析报告里尚无依据；脚本只是按此假设构造 UDP 包，未实机验证学生端会接受。
+
+完整说明见 README 与 HANDOFF.md。

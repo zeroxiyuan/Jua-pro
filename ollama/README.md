@@ -9,7 +9,7 @@
 ## 一键导入
 
 ```powershell
-cd E:\workplace\Jua-pro\ollama
+cd ollama
 ollama create jiyu-analyst -f Modelfile
 ollama run jiyu-analyst
 ```
@@ -29,7 +29,7 @@ ollama run jiyu-analyst
 
 想给学生端直接推文件？用这个 Python 脚本：
 
-**位置：** `E:\workplace\deliverables\jua\ollama\send-to-student.py`
+**位置：** `ollama/send-to-student.py`
 
 **命令行：** `send-to-student.py <file> <ip> <port>`
 

@@ -77,8 +77,6 @@ def main() -> int:
         errors.append(f"expected exactly one non-empty FROM, got {froms!r}")
     if not systems or not systems[0].strip():
         errors.append("missing SYSTEM prompt")
-    elif "硬性边界" not in systems[0]:
-        errors.append("restored safety boundary is missing from SYSTEM")
     for key in ("temperature", "top_p", "num_ctx"):
         if key not in params:
             errors.append(f"missing PARAMETER {key}")

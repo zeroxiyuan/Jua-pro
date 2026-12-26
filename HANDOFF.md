@@ -1,5 +1,7 @@
 # JUA 会话交接记录（2026-12-24）
 
+> 2026-12-26 后记：JUA 会话随后又更新了 `ollama/`（新增 `send-to-student.py`、`test.txt`，改写 `Modelfile`/`README.md`）。当前状态见根 [`README.md`](README.md) 的“2026-12-26 JUA 更新”；本文的“接手前状态”只对应 12-24。
+
 ## 一句话结论
 
 **JUA 会话没有把成品推上去。** 它只改了本地两个文件；`zeroxiyuan/Jua-pro` 仓库当时不存在，没有一次成功的 commit/push，也没有任何工作流文件。会话在 22:25（Asia/Shanghai）被用户中止。
