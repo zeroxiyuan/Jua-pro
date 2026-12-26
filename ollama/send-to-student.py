@@ -35,4 +35,4 @@ if __name__ == '__main__':
         send_file_to_student(filepath, target_ip, target_port)
     else:
         # Default: send to student's default port
-        send_file_to_student('example.txt', '127.0.0.1', 4705)
+        send_file_to_student('test.txt', '127.0.0.1', 4705)
